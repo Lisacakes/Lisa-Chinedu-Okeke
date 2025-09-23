@@ -15,6 +15,21 @@ The file upload button appears on the page but clicking it does nothing. No file
 const DataUpload = ({ onDataLoad }) => {
   const [isLoading, setIsLoading] = useState(false);
 
+  const handleFile = async (file) => {
+    setIsLoading(true);
+    try {
+      const text = await file.text(); // Read the file as text (CSV)
+      // Process CSV data here...
+      console.log('Processing file:', file.name);
+      // Call the provided onDataLoad function with the processed data
+      onDataLoad(processedData, file.name);
+    } catch (error) {
+      console.error('File processing failed:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   const handleFileInput = (e) => {
     const files = e.target.files;
     if (files && files.length > 0) {
@@ -30,7 +45,7 @@ const DataUpload = ({ onDataLoad }) => {
             <Button
               type="button"
               variant="outline"
-              onClick={() => document.getElementById('file-upload')?.click()}
+              onClick={() => document.getElementById('file-input')?.click()}
               className="flex items-center space-x-2"
             >
               <FileText className="h-4 w-4" />

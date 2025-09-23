@@ -38,7 +38,8 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100">
-      {/* 🎨 Hero Section - The top part of your homepage */}
+     <div className= "flex-grow">
+       {/* 🎨 Hero Section - The top part of your homepage */}
       <div className="container mx-auto px-4 py-8">
         <div className="text-center mb-12">
           {/* 🎯 Logo and Title */}
@@ -50,11 +51,11 @@ const Index = () => {
           
           {/* 📝 WEEK 1: Students customize this title with their name */}
           <h1 className="text-5xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent mb-4">
-            Plug-N-Learn
+            Lisa's Data Hub
           </h1>
           <p className="text-xl text-slate-600 mb-2">Data Insight Engine</p>
           <p className="text-lg text-slate-500 max-w-2xl mx-auto">
-            Upload your dataset and instantly discover insights, visualize trends, and explore your data with interactive charts and analytics.
+            Built by Lisa- A full-stack developer passionate about data visualization and insights.
           </p>
         </div>
 
@@ -131,6 +132,21 @@ const Index = () => {
           </>
         )}
       </div>
+     </div>
+
+     <footer className="py-6 border-t text-center text-slate-600 text-sm">
+      <p>
+        &copy; {new Date().getFullYear()} Lisa Chinedu-Okeke. All rights reserved.
+      </p>
+      <div className="flex justify-center gap-4 mt-2">
+        <a href="www.linkedin.com/in/lisa-chinedu-okeke-76bba4281/" className="hover:text-indigo-600">LinkedIn</a>
+        <a href="https://github.com/Lisacakes" className="hover:text-teal-600">GitHub</a>
+</div>
+      <p className="mt-2 text-slate-500">
+         Built with <span className="font-semibold">React</span>
+      </p>
+
+     </footer>
     </div>
   );
 };
